@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "sensors": {
+      "esp32_01": {
+        "latest": {
+          ".read": false,
+          ".write": "auth != null && auth.uid === 'DEVICE_UID'",
+          ".validate": "newData.hasChildren(['updatedAt','temperature','ph','tds','turbidity','mq135']) && newData.child('updatedAt').isNumber()"
+        }
+      }
+    }
+  }
+}
